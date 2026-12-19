@@ -1,0 +1,93 @@
+{
+  "evaluatorVersion": "1.0.0",
+  "evaluatedAt": "2026-12-19T00:59:57.665Z",
+  "runId": "2026-12-19T00-59-23-793Z",
+  "playwrightOutcomes": {
+    "baseUrl": "http://localhost:4010",
+    "startedAt": "2026-12-19T00:58:37.368Z",
+    "finishedAt": "2026-12-19T00:59:23.793Z",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "testName": "1. creates an incident via UI and joins using its invitation link",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 2148
+      },
+      {
+        "testName": "2. multiple participants see shared online presence",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 2007
+      },
+      {
+        "testName": "6. late joiners receive the full snapshot and event history",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 1017
+      },
+      {
+        "testName": "8. closing an incident revokes live access and keeps history readable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 895
+      },
+      {
+        "testName": "3. assigning a drone displays telemetry and map entity on the incident room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 712
+      },
+      {
+        "testName": "4. verifies freshness transitions: live -> delayed -> stale -> disconnected/unavailable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 20898
+      },
+      {
+        "testName": "7. unassigning a drone immediately removes it from all subscribers",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 2644
+      },
+      {
+        "testName": "5. delivers group messages to all, isolates DMs, and shares geo observations",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\03-collaboration.spec.ts",
+        "status": "passed",
+        "durationMs": 4440
+      },
+      {
+        "testName": "9. rejects unauthorized and previously departed participants",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 786
+      },
+      {
+        "testName": "10. recovers after temporary socket-refuse fault and rejoins room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 6197
+      },
+      {
+        "testName": "11. frozen MediaMTX stream never remains live",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\05-video-freeze.spec.ts",
+        "status": "passed",
+        "durationMs": 3851
+      }
+    ]
+  },
+  "findings": [],
+  "summary": {
+    "totalFindings": 0,
+    "bySeverity": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 0
+    },
+    "byCategory": {}
+  }
+}

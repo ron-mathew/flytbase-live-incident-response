@@ -1,44 +1,298 @@
-# Frontend
+# FlytBase Live Incident Response
 
-React 18 + Vite + Cesium single page. It only **shows** things: a live map, the video stream and drone telemetry arriving over socket.io. There is no login and there are no commands here. Adding drones, take off / land and video start / stop live in the control dashboard served by the backend at **http://localhost:4000/dashboard**.
+A browser-based, collaborative incident response platform that enables emergency responders to coordinate operations through a shared geospatial map, real-time drone telemetry, live video feeds, messaging and incident observations.
 
-## What the page does
+Built as part of the FlytBase SWE/QA Hackathon assignment.
 
-1. Connects socket.io to the backend with `auth: { 'org-id': orgId }` (no token).
-2. Subscribes to the `devices` topic (retained, replayed on subscribe) to learn which docks and drones exist, and re-subscribes automatically when drones are added or removed.
-3. Subscribes every drone to `DRONE_ATTRIBUTES` and every dock to `DOCK_ATTRIBUTES` (`{orgId}/{deviceId}/telemetry/{attribute}`).
-4. Renders: socket badge, device list, telemetry panel (with the flight status pill), Cesium map (dock + drone markers, flight track), FPV tile playing the WHEP stream announced on the `video` topic, alert toasts.
+## Overview
 
-## Run
+Live Incident Response extends the existing FlytBase drone cockpit with a shared incident management workspace.
 
-Pick one, from the repo root:
+Multiple responders can join an incident, monitor assigned simulated drones, exchange messages, record observations and view incident activity in real time. The platform maintains a persistent incident history so that participants joining later can access the existing context.
 
-```bash
-docker compose watch           # Docker mode: runs everything, cockpit on http://localhost:4010
+The system is designed to support collaborative emergency response while handling delayed telemetry, disconnected streams and unstable network conditions.
+
+## Key Features
+
+### Incident Management
+- Create and manage incidents.
+- Invite participants through incident-specific invitation links.
+- Support Commander, Responder and Observer roles.
+- Join and leave active incidents.
+- Close incidents and preserve read-only historical records.
+
+### Shared Geospatial Map
+- Interactive CesiumJS-based map.
+- Real-time simulated drone locations.
+- Participant location markers.
+- Observation pins with selectable details.
+- Drone flight track visualization.
+
+### Drone Telemetry
+- Assign simulated drones to incidents.
+- Monitor battery, altitude, horizontal speed, attitude and flight status.
+- Track telemetry freshness.
+- Display LIVE, DELAYED, STALE, DISCONNECTED and UNAVAILABLE states.
+
+### Live Video
+- Browser-based simulated drone video feeds.
+- MediaMTX streaming infrastructure.
+- WebRTC/WHEP playback.
+- Video freshness monitoring based on frame progression.
+
+### Communication and Collaboration
+- Real-time incident messaging.
+- Shared observations.
+- Participant visibility.
+- Persistent incident event history.
+- Late-joining participants can retrieve existing incident context.
+
+### Security and Reliability
+- Incident-specific session authentication.
+- Separate authentication policies for cockpit and incident namespaces.
+- Fail-closed drone topic authorization.
+- Subscription revocation when drone assignments are removed.
+- Persistent SQLite storage with WAL mode.
+- Read-only incident history after closure.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, TypeScript, Vite |
+| State Management | Zustand |
+| Geospatial Visualization | CesiumJS |
+| Backend | Node.js, Express.js, TypeScript |
+| Real-time Communication | Socket.IO |
+| Database | SQLite, better-sqlite3 |
+| ORM | Drizzle ORM |
+| Video Streaming | MediaMTX, WebRTC, WHEP |
+| Containerization | Docker, Docker Compose |
+| Unit Testing | Vitest |
+| End-to-End Testing | Playwright |
+
+## Architecture
+
+The application uses a client-server architecture with separate components for incident management, drone simulation, persistence and video streaming.
+
+```text
+             React Frontend
+          React + TypeScript
+                   |
+          REST APIs / Socket.IO
+                   |
+             Express Backend
+                   |
+        +----------+-----------+
+        |          |           |
+      SQLite    Simulator   Socket.IO
+        |          |           |
+   Incident    Telemetry   Real-time
+   Persistence              Updates
+
+        MediaMTX Video Server
+                   |
+              WebRTC / WHEP
+                   |
+             React Frontend
 ```
 
-or
+### Main Components
+
+**Frontend:** Provides the cockpit and incident management interfaces, shared map, telemetry panels, messaging and observations.
+
+**Backend:** Handles incident lifecycle operations, participant authentication, drone assignments, messaging, observations and event persistence.
+
+**Database:** Stores incidents, participants, messages, observations, drone assignments and ordered incident events.
+
+**Drone Simulator:** Supplies simulated drone telemetry for monitoring and testing.
+
+**MediaMTX:** Handles simulated video streaming to browser clients through WebRTC/WHEP.
+
+## Getting Started
+
+### Prerequisites
+
+- Docker Desktop
+- Docker Compose
+- Git
+
+For local development outside Docker:
+- Node.js 22 or later
+- npm
+
+### 1. Clone the repository
 
 ```bash
-npm run dev:frontend           # Node mode: frontend only, cockpit on http://localhost:5173
+git clone https://github.com/YOUR_GITHUB_USERNAME/flytbase-live-incident-response.git
+
+cd flytbase-live-incident-response
 ```
 
-Build and tests:
+### 2. Configure environment variables
+
+Copy the example environment file:
+
+**Windows PowerShell**
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS**
+```bash
+cp .env.example .env
+```
+
+Review `.env.example` and configure the required values.
+
+For enhanced Cesium terrain visualization, configure a valid Cesium Ion token if available. Without one, the map uses a flat ellipsoid fallback.
+
+### 3. Start the application
 
 ```bash
-npm run build -w frontend      # production bundle in dist/
-npm run test -w frontend       # unit tests
+docker compose up --build -d
 ```
 
-The Docker image has two targets: `dev` (Vite dev server, used by `docker-compose.override.yml`) and `prod` (static build behind nginx, used with `docker compose -f docker-compose.yml`).
+Docker Compose starts the application services, including the frontend, backend, drone simulator and video infrastructure.
 
-Runtime config comes from `/config.js` (`window.__config`), written by `docker-entrypoint.sh` from env `API_URL`, `WHEP_URL`, `ORG_ID`, `MAP_TILES` (`google` | `osm`). In dev it is `public/config.js`.
+### 4. Access the application
 
-## Adding a panel bound to a new topic
+| Service | URL |
+|---|---|
+| Cockpit | http://localhost:4010 |
+| Incidents Dashboard | http://localhost:4010/incidents |
+| Backend Health | http://localhost:4000/api/health |
+| MediaMTX WebRTC | http://localhost:8889 |
 
-1. Add the attribute name and payload type in `protocol/src/index.ts` (and to `DRONE_ATTRIBUTES` so it is subscribed automatically).
-2. Add the optional field to `DeviceData` in `src/store/telemetry.store.ts`.
-3. Create `src/components/MyPanel.tsx` reading `useTelemetryStore((s) => s.data[selectedId]?.my_attribute)`.
-4. Drop the component into `src/pages/CockpitPage.tsx`.
+Check service status:
 
-Subscribe, reconnect and retained replay are handled by `src/socket/socket-client.ts` and `src/hooks/useDeviceSubscriptions.ts`. To send commands from the frontend, call the backend control API (`POST /api/control/command`, see the root README) with `apiFetch` from `src/api/client.ts`.
+```bash
+docker compose ps
+```
+
+Check backend logs:
+
+```bash
+docker compose logs --tail=100 backend
+```
+
+Stop the application:
+
+```bash
+docker compose down
+```
+
+Database persistence is configured through a Docker volume.
+
+## Testing
+
+The project includes unit, integration, browser-based end-to-end and AI-assisted evidence evaluation tests.
+
+### Typechecking
+
+```bash
+npm run typecheck
+```
+
+### Unit and Integration Tests
+
+```bash
+npm test
+```
+
+### AI Evaluator Tests
+
+```bash
+npx vitest run tests/ai-evaluator/evaluate.test.ts
+```
+
+### Playwright End-to-End Tests
+
+```bash
+npx playwright test
+```
+
+### Evaluate Latest Playwright Evidence
+
+```bash
+npx tsx tests/ai-evaluator/evaluate.ts tests/ai-evaluator/input/latest.json
+```
+
+The evaluator analyses generated test evidence and reports potential issues. Its findings are advisory and do not replace the authoritative Playwright test outcomes.
+
+### Verified Test Results
+
+| Test Suite | Result |
+|---|---:|
+| Workspace Typechecks | Passed |
+| Unit and Integration Tests | 57 passed |
+| AI Evaluator Tests | 5 passed |
+| Playwright E2E Tests | 11 passed |
+| Latest AI Evidence Evaluation | 0 findings |
+
+These results reflect the verified development run at the time of submission.
+
+## Project Structure
+
+```text
+.
+├── backend/
+│   ├── src/
+│   │   ├── auth/
+│   │   ├── db/
+│   │   ├── events/
+│   │   ├── incidents/
+│   │   ├── messages/
+│   │   ├── observations/
+│   │   ├── participants/
+│   │   └── socket/
+│   ├── tests/
+│   └── Dockerfile
+│
+├── frontend/
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── hooks/
+│       ├── pages/
+│       └── store/
+│
+├── protocol/
+│   └── src/
+│
+├── simulator/
+│
+├── video/
+│
+├── docs/
+│   └── api-contract.md
+│
+├── tests/
+│   ├── e2e/
+│   ├── fixtures/
+│   ├── helpers/
+│   └── ai-evaluator/
+│
+├── docker-compose.yml
+├── playwright.config.ts
+└── package.json
+```
+
+## Known Limitations
+
+- Pixel-level browser automation of individual Cesium WebGL marker clicks is not covered by the current E2E suite.
+- Direct MediaMTX WebRTC connections that are already established are outside Socket.IO subscription revocation.
+- Cockpit device and control HTTP endpoints retain the original local-development trust boundary. Production multi-user deployments require appropriate operator authentication or network-level restrictions.
+- Map imagery requires internet access.
+- World terrain requires a valid Cesium Ion token; otherwise, a flat map fallback is used.
+- Drone assignment currently does not validate the assigned drone ID against live simulator inventory.
+
+## Scope
+
+This implementation focuses on collaborative incident response using simulated drones.
+
+It does not implement physical drone control, mission planning, native mobile applications or permanent organization-wide user management.
+
+## License
+
+Developed as part of the FlytBase SWE/QA Hackathon assignment.

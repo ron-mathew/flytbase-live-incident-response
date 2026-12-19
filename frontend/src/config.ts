@@ -26,4 +26,11 @@ export const config = {
   mapTerrain: asMapTerrain(w.mapTerrain ?? import.meta.env.VITE_MAP_TERRAIN),
   /** Optional Cesium ion token; empty uses the token bundled with CesiumJS. */
   ionToken: w.ionToken ?? import.meta.env.VITE_CESIUM_ION_TOKEN ?? '',
+  /** Freshness state thresholds in milliseconds. */
+  freshnessThresholds: {
+    liveMs: 1500,
+    delayedMs: 4000,
+    staleMs: 15000,
+    disconnectedMs: 30000,
+  },
 };

@@ -10,6 +10,11 @@ const { httpServer, sim, video } = createApp({
   videoRtspInternal: config.videoRtspInternal,
   videoWhepPublicUrl: config.videoWhepPublicUrl,
   videoSampleFiles: config.videoSampleFiles,
+  dbPath: config.dbPath,
+  cockpitAuth: {
+    mode: config.cockpitAuthMode,
+    token: config.cockpitAuthToken,
+  },
 });
 
 httpServer.listen(config.port, () => {

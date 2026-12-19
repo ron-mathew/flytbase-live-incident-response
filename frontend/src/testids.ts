@@ -17,6 +17,38 @@ export const TESTIDS = {
   videoPlayer: 'video-player',
   videoState: 'video-state',
   alertToast: 'alert-toast',
+  incidentList: 'incident-list',
+  incidentCreateName: 'incident-create-name',
+  incidentCreateDisplayName: 'incident-create-display-name',
+  incidentCreateSubmit: 'incident-create-submit',
+  incidentJoinName: 'incident-join-name',
+  incidentJoinRole: 'incident-join-role',
+  incidentJoinSubmit: 'incident-join-submit',
+  incidentHeader: 'incident-header',
+  incidentStatus: 'incident-status',
+  incidentSocketStatus: 'incident-socket-status',
+  incidentInviteLink: 'incident-invite-link',
+  incidentCloseBtn: 'incident-close-btn',
+  incidentLeaveBtn: 'incident-leave-btn',
+  participantList: 'participant-list',
+  messagePanel: 'message-panel',
+  messageInput: 'message-input',
+  messageRecipient: 'message-recipient',
+  messageSendBtn: 'message-send-btn',
+  observationPanel: 'observation-panel',
+  observationInput: 'observation-input',
+  observationLat: 'observation-lat',
+  observationLng: 'observation-lng',
+  observationSubmitBtn: 'observation-submit-btn',
+  incidentTimeline: 'incident-timeline',
+  droneAssignSelect: 'drone-assign-select',
+  droneAssignBtn: 'drone-assign-btn',
+  incidentVideoState: 'incident-video-state',
+  observationDetailCard: 'observation-detail-card',
 } as const;
 
 export const deviceRowTestId = (id: string) => `device-row-${id}`;
+export const telemetryFreshnessTestId = (droneId: string, attr: string) =>
+  `freshness-${droneId}-${attr}`;
+export const assignedDroneTestId = (droneId: string) => `assigned-drone-${droneId}`;
+export const unassignDroneTestId = (droneId: string) => `unassign-drone-${droneId}`;

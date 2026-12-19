@@ -217,3 +217,138 @@ export interface ActiveFault {
   until: number | null;
   value?: number;
 }
+
+// ── Live Incident Response Platform ──────────────────────────────────────────
+
+export const INCIDENT_EVENTS = {
+  // Client → Server
+  JOIN: 'incident:join',
+  LEAVE: 'incident:leave',
+  MESSAGE: 'incident:message',
+  LOCATION: 'incident:location',
+  PRESENCE: 'incident:presence',
+  // Server → Client
+  SNAPSHOT: 'incident:snapshot',
+  MSG_OUT: 'incident:message_out',
+  PART_ONLINE: 'incident:participant_online',
+  PART_OFFLINE: 'incident:participant_offline',
+  PART_LOCATION: 'incident:participant_location',
+  DRONE_ASSIGNED: 'incident:drone_assigned',
+  DRONE_UNASSIGNED: 'incident:drone_unassigned',
+  EVENT: 'incident:event',
+  CLOSED: 'incident:closed',
+  ERROR: 'incident:error',
+} as const;
+
+export type IncidentStatus = 'active' | 'closed';
+export type ParticipantRole = 'commander' | 'responder' | 'observer';
+
+export interface Incident {
+  id: string;
+  name: string;
+  description: string;
+  status: IncidentStatus;
+  created_at: number;
+  closed_at: number | null;
+  invite_token: string;
+  creator_id: string;
+}
+
+export interface Participant {
+  id: string;
+  incident_id: string;
+  display_name: string;
+  role: ParticipantRole;
+  joined_at: number;
+  left_at: number | null;
+  last_seen: number;
+  connected: boolean;
+}
+
+export interface Message {
+  id: string;
+  incident_id: string;
+  sender_id: string;
+  sender_name: string;
+  recipient_id: string | null;
+  content: string;
+  created_at: number;
+}
+
+export interface Observation {
+  id: string;
+  incident_id: string;
+  author_id: string;
+  author_name: string;
+  content: string;
+  latitude: number | null;
+  longitude: number | null;
+  created_at: number;
+}
+
+export interface IncidentEvent {
+  id: string;
+  incident_id: string;
+  seq: number;
+  kind: string;
+  actor_id: string | null;
+  payload: Record<string, unknown>;
+  created_at: number;
+}
+
+export interface IncidentSnapshot {
+  incident: Incident;
+  participants: Participant[];
+  messages: Message[];
+  observations: Observation[];
+  events: IncidentEvent[];
+  assignedDroneIds: string[];
+  lastSeq: number;
+}
+
+/** Structural interface satisfied by better-sqlite3 Database without native dependency in protocol. */
+export interface SyncDatabase {
+  prepare(sql: string): {
+    run(...args: unknown[]): unknown;
+    all(...args: unknown[]): unknown[];
+  };
+}
+
+export interface DroneAssignmentService {
+  assignDrone(db: SyncDatabase, incidentId: string, droneId: string, assignedBy: string): void;
+  unassignDrone(db: SyncDatabase, incidentId: string, droneId: string): void;
+  listAssignedDrones(db: SyncDatabase, incidentId: string): string[];
+}
+
+export interface DroneAssignmentPayload {
+  incidentId: string;
+  droneId: string;
+}
+
+export type CockpitAuthMode = 'open' | 'token' | 'disabled';
+
+export interface CockpitSocketAuth {
+  'org-id'?: string;
+  'cockpit-token'?: string;
+}
+
+export interface IncidentSocketAuth {
+  'session-token': string;
+  'incident-id': string;
+  'org-id'?: string;
+}
+
+/**
+ * Fail-closed subscription authorisation check.
+ * - `null`: unrestricted cockpit socket (default `/` namespace only)
+ * - `Set<string>`: incident socket — only `DEVICES_TOPIC` and telemetry for listed drone IDs pass
+ */
+export function isTopicAuthorised(topic: string, allowedDroneIds: Set<string> | null): boolean {
+  if (allowedDroneIds === null) return true;
+  if (topic === DEVICES_TOPIC) return true;
+  const parsed = parseTopic(topic);
+  if (parsed === null) return false;
+  return allowedDroneIds.has(parsed.deviceId);
+}
+
+export type FreshnessState = 'live' | 'delayed' | 'stale' | 'disconnected' | 'unavailable';

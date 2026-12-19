@@ -1,0 +1,245 @@
+{
+  "evaluatorVersion": "1.0.0",
+  "evaluatedAt": "2026-12-19T00:56:29.584Z",
+  "runId": "2026-12-19T00-53-34-266Z",
+  "playwrightOutcomes": {
+    "baseUrl": "http://localhost:4010",
+    "startedAt": "2026-12-19T00:52:53.422Z",
+    "finishedAt": "2026-12-19T00:53:34.266Z",
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "testName": "1. creates an incident via UI and joins using its invitation link",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 2119
+      },
+      {
+        "testName": "2. multiple participants see shared online presence",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 1740
+      },
+      {
+        "testName": "6. late joiners receive the full snapshot and event history",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 874
+      },
+      {
+        "testName": "8. closing an incident revokes live access and keeps history readable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 979
+      },
+      {
+        "testName": "3. assigning a drone displays telemetry and map entity on the incident room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 695
+      },
+      {
+        "testName": "4. verifies freshness transitions: live -> delayed -> stale -> disconnected/unavailable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 20308
+      },
+      {
+        "testName": "7. unassigning a drone immediately removes it from all subscribers",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 2635
+      },
+      {
+        "testName": "5. delivers group messages to all, isolates DMs, and shares geo observations",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\03-collaboration.spec.ts",
+        "status": "passed",
+        "durationMs": 3789
+      },
+      {
+        "testName": "9. rejects unauthorized and previously departed participants",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 675
+      },
+      {
+        "testName": "10. recovers after temporary socket-refuse fault and rejoins room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 6179
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "P3",
+      "category": "network_error",
+      "featureArea": "incident-lifecycle",
+      "testName": "2. multiple participants see shared online presence",
+      "finding": "Observed 1 HTTP error response(s) (>=400).",
+      "supportingEvidence": [
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Expected auth/resource rejection or non-fatal asset request failure (e.g., favicon/map tile/WHEP retry)."
+    },
+    {
+      "id": "F-002",
+      "severity": "P3",
+      "category": "console_error",
+      "featureArea": "incident-lifecycle",
+      "testName": "2. multiple participants see shared online presence",
+      "finding": "Recorded 1 browser console error(s).",
+      "supportingEvidence": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Unhandled runtime exception or failed frontend request logged to console."
+    },
+    {
+      "id": "F-003",
+      "severity": "P3",
+      "category": "network_error",
+      "featureArea": "telemetry-freshness",
+      "testName": "4. verifies freshness transitions: live -> delayed -> stale -> disconnected/unavailable",
+      "finding": "Observed 2 HTTP error response(s) (>=400).",
+      "supportingEvidence": [
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]",
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Expected auth/resource rejection or non-fatal asset request failure (e.g., favicon/map tile/WHEP retry)."
+    },
+    {
+      "id": "F-004",
+      "severity": "P3",
+      "category": "console_error",
+      "featureArea": "telemetry-freshness",
+      "testName": "4. verifies freshness transitions: live -> delayed -> stale -> disconnected/unavailable",
+      "finding": "Recorded 2 browser console error(s).",
+      "supportingEvidence": [
+        "Failed to load resource: the server responded with a status of 401 ()",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Unhandled runtime exception or failed frontend request logged to console."
+    },
+    {
+      "id": "F-005",
+      "severity": "P3",
+      "category": "network_error",
+      "featureArea": "drone-assignment",
+      "testName": "7. unassigning a drone immediately removes it from all subscribers",
+      "finding": "Observed 2 HTTP error response(s) (>=400).",
+      "supportingEvidence": [
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]",
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Expected auth/resource rejection or non-fatal asset request failure (e.g., favicon/map tile/WHEP retry)."
+    },
+    {
+      "id": "F-006",
+      "severity": "P3",
+      "category": "console_error",
+      "featureArea": "drone-assignment",
+      "testName": "7. unassigning a drone immediately removes it from all subscribers",
+      "finding": "Recorded 2 browser console error(s).",
+      "supportingEvidence": [
+        "Failed to load resource: the server responded with a status of 401 ()",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Unhandled runtime exception or failed frontend request logged to console."
+    },
+    {
+      "id": "F-007",
+      "severity": "P3",
+      "category": "network_error",
+      "featureArea": "collaboration",
+      "testName": "5. delivers group messages to all, isolates DMs, and shares geo observations",
+      "finding": "Observed 5 HTTP error response(s) (>=400).",
+      "supportingEvidence": [
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]",
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]",
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]",
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]",
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Expected auth/resource rejection or non-fatal asset request failure (e.g., favicon/map tile/WHEP retry)."
+    },
+    {
+      "id": "F-008",
+      "severity": "P3",
+      "category": "console_error",
+      "featureArea": "collaboration",
+      "testName": "5. delivers group messages to all, isolates DMs, and shares geo observations",
+      "finding": "Recorded 5 browser console error(s).",
+      "supportingEvidence": [
+        "Failed to load resource: the server responded with a status of 401 ()",
+        "Failed to load resource: the server responded with a status of 401 ()",
+        "Failed to load resource: the server responded with a status of 401 ()",
+        "Failed to load resource: the server responded with a status of 401 ()",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Unhandled runtime exception or failed frontend request logged to console."
+    },
+    {
+      "id": "F-009",
+      "severity": "P3",
+      "category": "network_error",
+      "featureArea": "network-recovery",
+      "testName": "10. recovers after temporary socket-refuse fault and rejoins room",
+      "finding": "Observed 2 HTTP error response(s) (>=400).",
+      "supportingEvidence": [
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]",
+        "401 GET https://api.cesium.com/v1/assets/1/endpoint?access_token=[REDACTED]"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": true,
+      "rootCauseHypothesis": "Expected auth/resource rejection or non-fatal asset request failure (e.g., favicon/map tile/WHEP retry)."
+    },
+    {
+      "id": "F-010",
+      "severity": "P3",
+      "category": "console_error",
+      "featureArea": "network-recovery",
+      "testName": "10. recovers after temporary socket-refuse fault and rejoins room",
+      "finding": "Recorded 2 browser console error(s).",
+      "supportingEvidence": [
+        "Failed to load resource: the server responded with a status of 401 ()",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "confidence": "high",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Unhandled runtime exception or failed frontend request logged to console."
+    }
+  ],
+  "summary": {
+    "totalFindings": 10,
+    "bySeverity": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 10,
+      "P4": 0
+    },
+    "byCategory": {
+      "network_error": 5,
+      "console_error": 5
+    }
+  }
+}

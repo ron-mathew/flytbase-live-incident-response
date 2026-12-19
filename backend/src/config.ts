@@ -1,6 +1,13 @@
 import { ORG_ID } from '@cockpit/protocol';
+import type { CockpitAuthMode } from '@cockpit/protocol';
 
 const env = process.env;
+
+function parseCockpitAuthMode(raw: string | undefined): CockpitAuthMode {
+  if (!raw || raw === 'open') return 'open';
+  if (raw === 'token' || raw === 'disabled') return raw;
+  throw new Error(`Invalid COCKPIT_AUTH_MODE: ${raw}`);
+}
 
 export const config = {
   port: Number(env.PORT ?? 4000),
@@ -16,4 +23,7 @@ export const config = {
     .map((s) => s.trim())
     .filter(Boolean),
   videoAutostart: (env.VIDEO_AUTOSTART ?? 'true') === 'true',
+  dbPath: env.DB_PATH ?? '/data/cockpit.db',
+  cockpitAuthMode: parseCockpitAuthMode(env.COCKPIT_AUTH_MODE),
+  cockpitAuthToken: env.COCKPIT_AUTH_TOKEN ?? '',
 };
