@@ -138,6 +138,32 @@ h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacin
   overflow: hidden;
   z-index: 5;
 }
+.incident-room .video-tile {
+  left: auto;
+  right: 12px;
+  width: 320px;
+  max-width: calc(100% - 24px);
+}
+.incident-room .video-tile .video-player,
+.incident-room .video-tile .video-placeholder { aspect-ratio: 16 / 9; height: auto; }
+.incident-room .video-resize-handle {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--outline-primary);
+  border-radius: 5px;
+  background: rgb(12 18 27 / 88%);
+  color: var(--text-1);
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 2;
+}
+.incident-room .video-resize-handle:hover { background: var(--surface-hover); }
+.incident-room .video-resize-handle:focus-visible { outline: 2px solid var(--primary-100); outline-offset: 2px; }
 .video-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font-size: 12px; color: var(--text-1); background: var(--bg-level-2); border-bottom: 1px solid var(--outline-primary); }
 .video-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .video-placeholder { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; color: var(--text-2); background: var(--bg-default); }
@@ -153,7 +179,7 @@ h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacin
 @media (max-width: 800px) {
   .cockpit { grid-template-columns: 1fr; grid-template-rows: 48px 220px 1fr; grid-template-areas: 'top' 'left' 'map'; }
   .cockpit-left { border-right: none; border-bottom: 1px solid var(--outline-primary); }
-  .video-tile { width: 200px; }
+  .cockpit .video-tile { width: 200px; }
 }
 .video-state-reconnecting { color: var(--caution-30); }
 .video-state-live { color: var(--success-50); }
@@ -171,10 +197,22 @@ h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacin
 .incident-title { font-size: 15px; font-weight: 600; margin: 0; color: var(--text-1); }
 
 .incident-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 290px 1fr 320px; gap: 0; }
-.incident-col { display: flex; flex-direction: column; gap: 10px; padding: 10px; overflow-y: auto; border-right: 1px solid var(--outline-primary); }
+.incident-col { display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow-y: auto; border-right: 1px solid var(--outline-primary); }
 .incident-col:last-child { border-right: none; border-left: 1px solid var(--outline-primary); }
 .incident-map-col { position: relative; min-width: 0; min-height: 360px; }
 .incident-map-wrap { position: absolute; inset: 0; }
+.incident-map-wrap .map-view-toggle { left: 12px; transform: none; }
+.incident-room .panel { border-radius: 8px; padding: 12px; }
+.incident-room .panel-title { font-size: 13px; letter-spacing: .01em; margin-bottom: 10px; }
+.incident-room button:focus-visible, .incident-room select:focus-visible, .incident-room input:focus-visible, .incident-room textarea:focus-visible { outline: 2px solid var(--primary-100); outline-offset: 2px; }
+.incident-room button:not(:disabled) { transition: background-color 120ms ease, border-color 120ms ease; }
+.incident-telemetry { gap: 7px; }
+.incident-telemetry .telemetry-row { min-width: 0; padding: 7px 8px; border: 1px solid transparent; }
+.incident-telemetry .telemetry-row:hover { border-color: var(--outline-primary); }
+.incident-telemetry .telemetry-row dt { font-size: 10px; letter-spacing: .035em; text-transform: uppercase; }
+.incident-telemetry .telemetry-row dd { font-size: 14px; line-height: 1.35; }
+.incident-telemetry .telemetry-val-group { align-items: center; flex-wrap: wrap; }
+.empty-state { padding: 8px 2px; line-height: 1.45; }
 
 .incident-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .incident-list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; border-radius: 6px; background: var(--bg-level-2); }
@@ -230,6 +268,7 @@ h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacin
 
 .telemetry-val-group { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .freshness-badge { font-size: 10px; font-weight: 600; text-transform: lowercase; padding: 1px 6px; border-radius: 999px; }
+.incident-telemetry .freshness-badge { letter-spacing: .02em; }
 .freshness-live { background: var(--success-container); color: var(--success-50); }
 .freshness-delayed { background: var(--caution-container); color: var(--caution-30); }
 .freshness-stale { background: var(--warning-container); color: var(--warning-30); }
@@ -254,4 +293,14 @@ h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacin
   .incident-col, .incident-col:last-child { border-right: none; border-left: none; border-bottom: 1px solid var(--outline-primary); }
   .incident-map-col { min-height: 320px; }
   .page-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .incident-header { padding: 8px 10px; }
+  .incident-grid { grid-template-columns: minmax(0, 1fr); }
+  .incident-col { padding: 10px; }
+  .incident-map-col { min-height: min(58vh, 420px); }
+  .incident-room .video-tile { right: 8px; bottom: 8px; }
+  .incident-room .video-resize-handle { width: 28px; height: 28px; }
+  .incident-telemetry .telemetry-row dd { font-size: 13px; }
 }

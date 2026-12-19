@@ -52,7 +52,7 @@ test.describe('drones, freshness transitions, and unassignment revocation', () =
     );
     await page.goto(`/incidents/${incident.incident.id}`);
 
-    const badge = page.getByTestId(telemetryFreshnessTestId('drone-1', 'altitude'));
+    const badge = page.getByTestId(telemetryFreshnessTestId('drone-1', 'altitude_rlt'));
     await expect(badge).toHaveText('live', { timeout: 10_000 });
     evidence.recordEvent('freshness=live');
 
