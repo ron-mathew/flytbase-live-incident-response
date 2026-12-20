@@ -63,3 +63,17 @@ test('Cockpit video tile keeps its original placement and responsive size', asyn
   expect(await tile.evaluate((el) => getComputedStyle(el).left)).toBe('12px');
   evidence.recordEvent('Cockpit tile retains its original desktop and compact placement without Incident Room resize controls');
 });
+
+test('Cockpit header opens the existing Incident List and preserves Control panel link', async ({ page, evidence }) => {
+  evidence.attachToPage(page);
+  await page.goto('/');
+  const incidentRoomLink = page.getByRole('link', { name: 'Incident Room' });
+  const controlPanelLink = page.getByRole('link', { name: 'Control panel →' });
+  await expect(incidentRoomLink).toHaveAttribute('href', '/incidents');
+  await expect(controlPanelLink).toHaveAttribute('href', /\/dashboard$/);
+  await expect(controlPanelLink).toHaveAttribute('target', '_blank');
+  await incidentRoomLink.click();
+  await expect(page).toHaveURL(/\/incidents$/);
+  await expect(page.getByRole('heading', { name: 'Live Incident Response' })).toBeVisible();
+  evidence.recordEvent('Cockpit Incident Room link navigated to the existing /incidents route; Control panel link remains available');
+});

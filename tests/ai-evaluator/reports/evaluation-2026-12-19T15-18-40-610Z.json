@@ -1,0 +1,123 @@
+{
+  "evaluatorVersion": "1.0.0",
+  "evaluatedAt": "2026-12-19T15:18:49.779Z",
+  "runId": "2026-12-19T15-18-40-610Z",
+  "playwrightOutcomes": {
+    "baseUrl": "http://localhost:4010",
+    "startedAt": "2026-12-19T15:17:40.737Z",
+    "finishedAt": "2026-12-19T15:18:40.610Z",
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "testName": "1. creates an incident via UI and joins using its invitation link",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 2608
+      },
+      {
+        "testName": "2. multiple participants see shared online presence",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 2661
+      },
+      {
+        "testName": "6. late joiners receive the full snapshot and event history",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 1173
+      },
+      {
+        "testName": "8. closing an incident revokes live access and keeps history readable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 1312
+      },
+      {
+        "testName": "3. assigning a drone displays telemetry and map entity on the incident room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 1609
+      },
+      {
+        "testName": "4. verifies freshness transitions: live -> delayed -> stale -> disconnected/unavailable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 21196
+      },
+      {
+        "testName": "7. unassigning a drone immediately removes it from all subscribers",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 3027
+      },
+      {
+        "testName": "5. delivers group messages to all, isolates DMs, and shares geo observations",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\03-collaboration.spec.ts",
+        "status": "passed",
+        "durationMs": 5428
+      },
+      {
+        "testName": "9. rejects unauthorized and previously departed participants",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 1289
+      },
+      {
+        "testName": "10. recovers after temporary socket-refuse fault and rejoins room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 6334
+      },
+      {
+        "testName": "11. frozen MediaMTX stream never remains live",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\05-video-freeze.spec.ts",
+        "status": "passed",
+        "durationMs": 3924
+      },
+      {
+        "testName": "incident video resizes responsively without replacing the stream element",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\06-video-resizing.spec.ts",
+        "status": "passed",
+        "durationMs": 3737
+      },
+      {
+        "testName": "Cockpit video tile keeps its original placement and responsive size",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\06-video-resizing.spec.ts",
+        "status": "passed",
+        "durationMs": 4544
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "P3",
+      "category": "missing_evidence",
+      "featureArea": "general",
+      "testName": "Cockpit video tile keeps its original placement and responsive size",
+      "finding": "Passed test recorded zero network responses.",
+      "supportingEvidence": [
+        "networkLog.length=0",
+        "durationMs=4544"
+      ],
+      "confidence": "medium",
+      "resemblesFaultInjection": false,
+      "rootCauseHypothesis": "Evidence collector was not attached to the page or test skipped UI."
+    }
+  ],
+  "summary": {
+    "totalFindings": 1,
+    "bySeverity": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 1,
+      "P4": 0
+    },
+    "byCategory": {
+      "missing_evidence": 1
+    }
+  }
+}

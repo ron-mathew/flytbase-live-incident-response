@@ -1,0 +1,99 @@
+{
+  "evaluatorVersion": "1.0.0",
+  "evaluatedAt": "2026-12-19T15:08:55.194Z",
+  "runId": "2026-12-19T15-08-02-427Z",
+  "playwrightOutcomes": {
+    "baseUrl": "http://localhost:4010",
+    "startedAt": "2026-12-19T15:06:38.353Z",
+    "finishedAt": "2026-12-19T15:08:02.427Z",
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "testName": "1. creates an incident via UI and joins using its invitation link",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 4326
+      },
+      {
+        "testName": "2. multiple participants see shared online presence",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 8340
+      },
+      {
+        "testName": "6. late joiners receive the full snapshot and event history",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 1609
+      },
+      {
+        "testName": "8. closing an incident revokes live access and keeps history readable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\01-lifecycle-and-presence.spec.ts",
+        "status": "passed",
+        "durationMs": 1872
+      },
+      {
+        "testName": "3. assigning a drone displays telemetry and map entity on the incident room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 1482
+      },
+      {
+        "testName": "4. verifies freshness transitions: live -> delayed -> stale -> disconnected/unavailable",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 21738
+      },
+      {
+        "testName": "7. unassigning a drone immediately removes it from all subscribers",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\02-drones-and-freshness.spec.ts",
+        "status": "passed",
+        "durationMs": 4272
+      },
+      {
+        "testName": "5. delivers group messages to all, isolates DMs, and shares geo observations",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\03-collaboration.spec.ts",
+        "status": "passed",
+        "durationMs": 11992
+      },
+      {
+        "testName": "9. rejects unauthorized and previously departed participants",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 1611
+      },
+      {
+        "testName": "10. recovers after temporary socket-refuse fault and rejoins room",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\04-security-and-recovery.spec.ts",
+        "status": "passed",
+        "durationMs": 7041
+      },
+      {
+        "testName": "11. frozen MediaMTX stream never remains live",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\05-video-freeze.spec.ts",
+        "status": "passed",
+        "durationMs": 8821
+      },
+      {
+        "testName": "incident video resizes responsively without replacing the stream element",
+        "testFile": "C:\\Users\\RON MATHEW\\Desktop\\career\\Flytbase\\flytbase-ahc-swe-qa-hackathon\\tests\\e2e\\06-video-resizing.spec.ts",
+        "status": "passed",
+        "durationMs": 9821
+      }
+    ]
+  },
+  "findings": [],
+  "summary": {
+    "totalFindings": 0,
+    "bySeverity": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 0
+    },
+    "byCategory": {}
+  }
+}
